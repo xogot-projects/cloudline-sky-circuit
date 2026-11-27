@@ -106,7 +106,10 @@ func _fly_to_hud(_p: Player) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var tw := create_tween()
 	tw.tween_property(_visual, "scale", _visual.scale * 1.5, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if cam:
+	if get_viewport().use_xr:
+		tw.tween_property(self, "global_position", global_position + Vector3.UP * 1.8, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(_visual, "scale", Vector3.ONE * 0.05, 0.35)
+	elif cam:
 		var target := cam.project_position(Vector2(110, 60), 2.2)
 		tw.tween_property(self, "global_position", target, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.parallel().tween_property(_visual, "scale", Vector3.ONE * 0.05, 0.42)

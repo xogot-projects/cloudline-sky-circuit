@@ -46,6 +46,7 @@
 [ext_resource type="PackedScene" uid="uid://dxa4yhacf6jkb" path="res://scenes/enemies/alien_walker.tscn" id="40_wk6bc"]
 [ext_resource type="PackedScene" uid="uid://dcy0n0ejc3jud" path="res://scenes/fx/sky_glow.tscn" id="41_svqqs"]
 [ext_resource type="PackedScene" uid="uid://dh54y2dccsu1d" path="res://scenes/enemies/cactus_walker.tscn" id="41_ugk5q"]
+[ext_resource type="PackedScene" uid="uid://dtxvlky17i5ev" path="res://scenes/xr/spatial_diorama.tscn" id="47_ovy75"]
 
 [node name="Level1" type="Node3D" unique_id=135687879]
 script = ExtResource("1_6761a")
@@ -5568,3 +5569,5 @@ disc_color = Color(1, 0.97, 0.88, 1)
 [node name="Concept02_Arrival" type="Camera3D" parent="ConceptCams" unique_id=202890916]
 transform = Transform3D(0.9978801, 0.015105321, -0.06330189, 0, 0.9726903, 0.2321068, 0.06507918, -0.23161477, 0.97062826, 0, 14, 72)
 fov = 60.0
+
+[node name="SpatialDiorama" parent="." unique_id=554293851 instance=ExtResource("47_ovy75")]

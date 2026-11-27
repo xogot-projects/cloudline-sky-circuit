@@ -50,6 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://ci74g456a105s" path="res://scenes/ui/pause_menu.tscn" id="45_1twhh"]
 [ext_resource type="PackedScene" uid="uid://d08gtjwafheqg" path="res://scenes/enemies/mushroom_walker.tscn" id="45_mqy1c"]
 [ext_resource type="PackedScene" uid="uid://dh54y2dccsu1d" path="res://scenes/enemies/cactus_walker.tscn" id="46_1lucq"]
+[ext_resource type="PackedScene" uid="uid://dtxvlky17i5ev" path="res://scenes/xr/spatial_diorama.tscn" id="51_p5qcu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mtuk6"]
 size = Vector3(3.2, 2.6, 2.6)
@@ -10510,3 +10511,5 @@ unique_name_in_owner = true
 [node name="Concept04_Circuit" type="Camera3D" parent="ConceptCams" unique_id=1227735871]
 transform = Transform3D(0.9812488, 0.010118046, -0.19247954, 0, 0.9986212, 0.052494388, 0.19274528, -0.051510055, 0.9798959, -7, 7, 96)
 fov = 62.0
+
+[node name="SpatialDiorama" parent="." unique_id=554293851 instance=ExtResource("51_p5qcu")]

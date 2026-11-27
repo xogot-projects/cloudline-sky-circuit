@@ -73,6 +73,7 @@ func _ready() -> void:
 			# Phones draw a shorter distance (v3 mobile budget).
 			(g as GeometryInstance3D).visibility_range_end = render_distance * (0.65 if OS.has_feature("mobile") else 1.0)
 	collision_mask = alive_mask
+	set_process(false)
 	_setup()
 
 
@@ -81,6 +82,9 @@ func _process(delta: float) -> void:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
 			_set_flash(false)
+			set_process(false)
+	else:
+		set_process(false)
 
 
 ## Virtual: subclass setup after the base is ready.
@@ -156,6 +160,7 @@ func _on_hit(_head: Node) -> void:
 func flash_white() -> void:
 	_set_flash(true)
 	_flash_left = flash_time
+	set_process(true)
 
 
 func _set_flash(on: bool) -> void:
@@ -272,6 +277,7 @@ func revive() -> void:
 	_model.transform.basis = Basis(Vector3.UP, _model_yaw) * Basis.from_scale(_model_scale0)
 	_set_flash(false)
 	_flash_left = 0.0
+	set_process(false)
 	collision_layer = 4
 	collision_mask = alive_mask
 	_hurtbox.set_enabled(true)

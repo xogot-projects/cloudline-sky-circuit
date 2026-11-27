@@ -35,6 +35,9 @@ var _dir_sign: float = 1.0
 var _blocked_cooldown: float = 0.0
 var _bite_done: bool = false
 var _hop_phase: float = 0.0
+var _edge_timer: float = 0.0
+var _safe_zones: Array[Node3D] = []
+var _safe_zones_ready: bool = false
 
 
 func _setup() -> void:
@@ -103,9 +106,12 @@ func _do_patrol(delta: float, p: Player) -> void:
 	elif rel < -patrol_half_length:
 		_dir_sign = 1.0
 	var dir := axis * _dir_sign
-	if not floor_ahead(dir, edge_probe):
-		_dir_sign = -_dir_sign
-		dir = -dir
+	_edge_timer -= delta
+	if _edge_timer <= 0.0:
+		_edge_timer = 0.12
+		if not floor_ahead(dir, edge_probe):
+			_dir_sign = -_dir_sign
+			dir = -dir
 	velocity.x = dir.x * patrol_speed
 	velocity.z = dir.z * patrol_speed
 	face_toward(dir, delta)
@@ -127,8 +133,13 @@ func _can_notice(p: Player) -> bool:
 func _near_safe_zone(p: Player) -> bool:
 	if not attack_clear_zones:
 		return false
-	for z in get_tree().get_nodes_in_group(&"safe_zone"):
-		if z is Node3D and (z as Node3D).global_position.distance_to(p.global_position) < 3.0:
+	if not _safe_zones_ready:
+		_safe_zones_ready = true
+		for z in get_tree().get_nodes_in_group(&"safe_zone"):
+			if z is Node3D:
+				_safe_zones.append(z as Node3D)
+	for z in _safe_zones:
+		if is_instance_valid(z) and z.global_position.distance_to(p.global_position) < 3.0:
 			return true
 	return false
 

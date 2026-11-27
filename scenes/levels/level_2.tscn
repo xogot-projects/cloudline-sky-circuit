@@ -48,6 +48,7 @@
 [ext_resource type="PackedScene" uid="uid://dxa4yhacf6jkb" path="res://scenes/enemies/alien_walker.tscn" id="42_5ar51"]
 [ext_resource type="PackedScene" uid="uid://d77gdl6lxpfu" path="res://scenes/enemies/cyclops_walker.tscn" id="43_b1k63"]
 [ext_resource type="PackedScene" uid="uid://d08gtjwafheqg" path="res://scenes/enemies/mushroom_walker.tscn" id="44_holbn"]
+[ext_resource type="PackedScene" uid="uid://dtxvlky17i5ev" path="res://scenes/xr/spatial_diorama.tscn" id="49_5ar51"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wrgna"]
 size = Vector3(3.2, 2.6, 2.6)
@@ -8263,3 +8264,5 @@ unique_name_in_owner = true
 [node name="Concept03_CargoHub" type="Camera3D" parent="ConceptCams" unique_id=2036997552]
 transform = Transform3D(0.96909714, 0.034431446, -0.24426456, 0, 0.99021083, 0.13957977, 0.24667935, -0.13526636, 0.95961046, -9, 8, 67)
 fov = 58.0
+
+[node name="SpatialDiorama" parent="." unique_id=554293851 instance=ExtResource("49_5ar51")]

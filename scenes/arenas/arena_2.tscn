@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bxlxro8neihxa" path="res://scenes/arena/arena_hud.tscn" id="8_vvncu"]
 [ext_resource type="PackedScene" uid="uid://ci74g456a105s" path="res://scenes/ui/pause_menu.tscn" id="9_6c3lc"]
 [ext_resource type="PackedScene" uid="uid://dcy0n0ejc3jud" path="res://scenes/fx/sky_glow.tscn" id="10_hhwa0"]
+[ext_resource type="PackedScene" uid="uid://dtxvlky17i5ev" path="res://scenes/xr/spatial_diorama.tscn" id="11_uixb0"]
 
 [node name="Arena2" type="Node3D" unique_id=996286615]
 script = ExtResource("1_evuyw")
@@ -74,3 +75,5 @@ toward_sun = Vector3(0.3, 0.65, -0.7)
 disc_size = 70
 glow_color = Color(0.85, 0.95, 1, 0.4)
 disc_color = Color(1, 1, 0.95, 1)
+
+[node name="SpatialDiorama" parent="." unique_id=554293851 instance=ExtResource("11_uixb0")]

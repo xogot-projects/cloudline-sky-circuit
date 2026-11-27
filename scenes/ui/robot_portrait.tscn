@@ -22,9 +22,9 @@ script = ExtResource("1_lg2ao")
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
-msaa_3d = 2
-size = Vector2i(1920, 1080)
-render_target_update_mode = 4
+msaa_3d = 1
+size = Vector2i(256, 256)
+render_target_update_mode = 2
 
 [node name="Robot" parent="Viewport" unique_id=891737305 instance=ExtResource("2_3w415")]
 transform = Transform3D(0.345, 0, 0, 0, 0.345, 0, 0, 0, 0.345, 0, 0, 0)

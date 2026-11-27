@@ -44,6 +44,8 @@ var _cutting: bool = false
 var _busy: bool = false
 var _current_panel: Control
 var _panel_tween: Tween
+## Vision Pro only: keeps the root viewport rendering stereo views while transitioning into Level 1.
+var _xr_camera: XRCamera3D
 
 
 func _ready() -> void:
@@ -81,9 +83,19 @@ func _ready() -> void:
 		first = _complete
 	Campaign.title_view = &""
 	_show_panel(first, true)
+	# Vision Pro: 2D menus do not draw inside the immersive space, so hold the viewport in stereo XR and go
+	# straight into World 1.
+	if SpatialDiorama.spatial_available():
+		_xr_camera = SpatialDiorama.enter_title_xr(self, _camera)
+		get_viewport().use_xr = true
+		_start_level.call_deferred(1)
+	else:
+		SpatialDiorama.leave_xr(get_viewport())
 
 
 func _process(delta: float) -> void:
+	if _xr_camera != null and not _xr_camera.current:
+		_xr_camera.current = true
 	_pose_age += delta
 	_place_camera()
 	if _pose_age >= cut_seconds and not _cutting:

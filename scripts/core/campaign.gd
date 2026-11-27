@@ -333,9 +333,10 @@ func key_text(action: StringName) -> String:
 	var ev := primary_event(action)
 	if ev is InputEventKey:
 		var code: Key = (ev as InputEventKey).physical_keycode
-		# The editor-embedded display server has no keyboard layout lookup (it errors on every call).
+		# Only desktop display servers have a keyboard layout lookup; embedded, headless, iOS, and visionOS
+		# display servers error on every call, so fall back to the physical key name.
 		var kc: Key = KEY_NONE
-		if DisplayServer.get_name() != "embedded" and DisplayServer.get_name() != "headless":
+		if OS.has_feature("pc") and DisplayServer.get_name() != "embedded" and DisplayServer.get_name() != "headless":
 			kc = DisplayServer.keyboard_get_keycode_from_physical(code)
 		var t := OS.get_keycode_string(kc if kc != KEY_NONE else code)
 		return t if t != "" else "?"
